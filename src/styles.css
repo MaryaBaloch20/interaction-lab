@@ -882,7 +882,7 @@ a.tile-caption:hover .tile-title {
 
 @media (max-width: 640px) {
   :root {
-    --display: 40px;
+    --display: 36px;
   }
 
   .shell {
@@ -902,9 +902,14 @@ a.tile-caption:hover .tile-title {
     gap: 24px;
   }
 
+  .hl {
+    display: block;
+    width: fit-content;
+  }
+
   .cursor {
-    left: 58%;
-    top: 92%;
+    top: 28%;
+    margin-left: 4px;
   }
 
   .inspector {
