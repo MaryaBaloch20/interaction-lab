@@ -1,6 +1,6 @@
 # Interaction Lab
 
-A collection of interactive UI pieces by Marya Baloch, UI/UX product designer. Each piece is designed in Figma, built in React and TypeScript, and comes with a short note on the design decisions behind it.
+A collection of interactive UI pieces by Marya Baloch, UI/UX product designer. Each piece is built in React and TypeScript and comes with a short note on the design decisions behind it.
 
 ## Run it locally
 
@@ -34,9 +34,11 @@ src/
       index.ts      title, summary and slug
       Component.tsx the interactive piece
       note.md       the design note
-  Home.tsx          home page with the list of pieces
+  Home.tsx          home page gallery (live tiles, then coming soon slots)
   PiecePage.tsx     page for a single piece and its note
-  styles.css        starter styles
+  Placeholder.tsx   quiet sketches for the coming soon slots
+  SiteHeader.tsx    wordmark and source link
+  styles.css        the lab's look: Schibsted Grotesk, warm neutrals, one deep green
 ```
 
 ## Adding a piece
@@ -45,4 +47,6 @@ src/
 2. Fill in the title, summary and slug in `index.ts`, build the piece in `Component.tsx`, and write the design note in `note.md`.
 3. Import it in `src/pieces/index.ts` and add it to the `pieces` list.
 
-Each piece gets its own page at `#/slug`.
+Each piece gets its own page at `#/slug`. A piece can also export a lighter `Preview` component for its home page tile; without one, the tile shows the live piece.
+
+While running `npm run dev`, the template piece is available at `#/template` so the piece page can be checked without a real piece. It never appears on the live site.

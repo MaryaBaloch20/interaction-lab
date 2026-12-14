@@ -1,15 +1,24 @@
-import { pieces } from './pieces'
+import { pieces, devPieces } from './pieces'
 import { useRoute } from './useRoute'
 import Home from './Home'
 import PiecePage from './PiecePage'
+import SiteHeader from './SiteHeader'
+import SiteFooter from './SiteFooter'
 
 export default function App() {
   const slug = useRoute()
-  const piece = slug ? pieces.find((p) => p.slug === slug) : undefined
+  const index = slug ? pieces.findIndex((p) => p.slug === slug) : -1
+  const devPiece = slug ? devPieces.find((p) => p.slug === slug) : undefined
+
+  let page = <Home />
+  if (index >= 0) page = <PiecePage piece={pieces[index]} index={index} />
+  else if (devPiece) page = <PiecePage piece={devPiece} index={0} />
 
   return (
-    <main className="page">
-      {piece ? <PiecePage piece={piece} /> : <Home />}
-    </main>
+    <div className="shell">
+      <SiteHeader />
+      <main>{page}</main>
+      <SiteFooter />
+    </div>
   )
 }

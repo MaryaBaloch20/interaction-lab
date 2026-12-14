@@ -1,30 +1,56 @@
+import { pieces } from './pieces'
 import type { Piece } from './pieces/types'
 
-export default function PiecePage({ piece }: { piece: Piece }) {
+const pad = (n: number) => String(n).padStart(2, '0')
+
+export default function PiecePage({
+  piece,
+  index,
+}: {
+  piece: Piece
+  index: number
+}) {
+  const next = pieces.length > 1 ? pieces[(index + 1) % pieces.length] : null
   const { Component } = piece
   const paragraphs = piece.note
     .split(/\n\s*\n/)
-    .map((block) => block.replace(/^#+\s*/, '').trim())
+    .filter((block) => !/^#+\s/.test(block.trim()))
+    .map((block) => block.trim())
     .filter(Boolean)
 
   return (
     <article className="piece">
-      <a className="back" href="#/">
-        Back to all pieces
+      <a className="quiet-link back" href="#/">
+        All pieces
       </a>
-      <h1>{piece.title}</h1>
-      <p className="summary">{piece.summary}</p>
 
-      <section className="stage">
-        <Component />
-      </section>
+      <div className="piece-layout">
+        <section className="piece-stage" aria-label={piece.title}>
+          <Component />
+        </section>
 
-      <section className="note">
-        <h2>Design notes</h2>
-        {paragraphs.map((text, i) => (
-          <p key={i}>{text}</p>
-        ))}
-      </section>
+        <aside className="piece-info">
+          <div className="piece-head">
+            <span className="piece-number">{pad(index + 1)}</span>
+            <h1>{piece.title}</h1>
+            <p className="piece-summary">{piece.summary}</p>
+          </div>
+
+          <div className="piece-note">
+            <h2>Design notes</h2>
+            {paragraphs.map((text, i) => (
+              <p key={i}>{text}</p>
+            ))}
+          </div>
+
+          {next && (
+            <a className="next-piece" href={`#/${next.slug}`}>
+              <span className="next-label">Next piece</span>
+              <span className="next-title">{next.title}</span>
+            </a>
+          )}
+        </aside>
+      </div>
     </article>
   )
 }
