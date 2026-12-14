@@ -1,0 +1,48 @@
+# Interaction Lab
+
+A collection of interactive UI pieces by Marya Baloch, UI/UX product designer. Each piece is designed in Figma, built in React and TypeScript, and comes with a short note on the design decisions behind it.
+
+## Run it locally
+
+You need [Node.js](https://nodejs.org) 20 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+Then open the address it prints (usually http://localhost:5173).
+
+To make a production build:
+
+```bash
+npm run build
+```
+
+## Deploy
+
+The project is a standard Vite app, so Vercel picks it up with no extra setup: import the repo on Vercel and keep the default settings. Every push to `main` deploys again.
+
+## How it's organised
+
+```
+src/
+  pieces/
+    index.ts        the list of pieces shown on the home page
+    types.ts        what every piece provides
+    _template/      a starting point for a new piece
+      index.ts      title, summary and slug
+      Component.tsx the interactive piece
+      note.md       the design note
+  Home.tsx          home page with the list of pieces
+  PiecePage.tsx     page for a single piece and its note
+  styles.css        starter styles
+```
+
+## Adding a piece
+
+1. Copy `src/pieces/_template` and rename the folder to the piece's slug, for example `command-menu`.
+2. Fill in the title, summary and slug in `index.ts`, build the piece in `Component.tsx`, and write the design note in `note.md`.
+3. Import it in `src/pieces/index.ts` and add it to the `pieces` list.
+
+Each piece gets its own page at `#/slug`.
