@@ -8,12 +8,12 @@ export default function SiteHeader() {
         <span>Interaction Lab</span>
       </a>
       <a
-        className="quiet-link"
+        className="dark-button"
         href="https://github.com/MaryaBaloch20/interaction-lab"
         target="_blank"
         rel="noreferrer"
       >
-        Source
+        View source
       </a>
     </header>
   )
