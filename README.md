@@ -38,7 +38,8 @@ src/
   PiecePage.tsx     page for a single piece and its note
   Placeholder.tsx   quiet sketches for the coming soon slots
   SiteHeader.tsx    wordmark and source link
-  styles.css        the lab's look: Schibsted Grotesk, warm neutrals, one deep green
+  lens/             the glass lens over the home page (HTML-in-Canvas + WebGL)
+  styles.css        the lab's look: Hanken Grotesk, white and warm grays, one pink
 ```
 
 ## Adding a piece
@@ -50,3 +51,10 @@ src/
 Each piece gets its own page at `#/slug`. A piece can also export a lighter `Preview` component for its home page tile; without one, the tile shows the live piece.
 
 While running `npm run dev`, the template piece is available at `#/template` so the piece page can be checked without a real piece. It never appears on the live site.
+
+## The lens
+
+The home page sits inside a `<canvas content="drawable">` and a WebGL shader draws a round glass lens that follows the mouse. The page stays real HTML, so text can be selected and links clicked through the glass. This uses the HTML-in-Canvas API. Browsers without it, touch screens, and visitors who ask for reduced motion get the same page as plain HTML with no lens.
+
+If the API ever needs an origin trial token for this domain, uncomment the `origin-trial` meta tag in `index.html` and paste the token there.
+

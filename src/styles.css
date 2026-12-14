@@ -1,47 +1,42 @@
 /*
   Interaction Lab
 
-  Type: General Sans, Regular (400) and Bold (700) only.
+  Type: Hanken Grotesk, Regular (400) and Bold (700) only.
   Four sizes: display, title, body, small.
-  Two colours, blue and orange, on warm neutrals. Visitors pick which one
-  leads with the grid panel; the other plays second.
+  White and warm grays with one pink, in a soft and a deep shade.
 */
 
 :root {
   /* neutrals */
-  --paper: #fbfaf8;
-  --tile: #f2f1ee;
-  --tile-hover: #ebe9e5;
+  --paper: #ffffff;
+  --tile: #f5f4f2;
+  --tile-hover: #efedea;
   --card: #ffffff;
-  --ink: #151515;
-  --ink-soft: #77746e;
+  --ink: #1c1b1a;
+  --ink-soft: #8a8783;
 
-  /* the two colours */
-  --blue: #2f5bff;
-  --blue-soft: #dfe6ff;
-  --blue-glow: rgba(47, 91, 255, 0.22);
-  --orange: #ff6a2b;
-  --orange-soft: #ffe4d8;
-  --orange-glow: rgba(255, 106, 43, 0.22);
+  /* pink */
+  --pink-soft: #f4d3e0;
+  --pink: #c8336f;
 
-  --accent: var(--blue);
-  --accent-soft: var(--blue-soft);
-  --accent-glow: var(--blue-glow);
-  --second: var(--orange);
-  --second-soft: var(--orange-soft);
+  /* roles used by the sketches */
+  --accent: var(--pink);
+  --accent-soft: var(--pink-soft);
+  --second: var(--ink);
+  --second-soft: #e6e3df;
 
   /* type scale */
-  --display: 68px;
+  --display: 64px;
   --title: 20px;
-  --body: 15px;
+  --body: 16px;
   --small: 13px;
 
-  --radius-tile: 28px;
-  --radius-card: 16px;
-  --shadow-card: 0 1px 2px rgba(21, 21, 21, 0.06),
-    0 10px 30px rgba(21, 21, 21, 0.07);
+  --radius-tile: 24px;
+  --radius-card: 14px;
+  --shadow-card: 0 1px 2px rgba(28, 27, 26, 0.05),
+    0 8px 24px rgba(28, 27, 26, 0.06);
 
-  font-family: 'General Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-size: var(--body);
   font-weight: 400;
   line-height: 1.55;
@@ -49,14 +44,6 @@
   background: var(--paper);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-}
-
-:root[data-accent='orange'] {
-  --accent: var(--orange);
-  --accent-soft: var(--orange-soft);
-  --accent-glow: var(--orange-glow);
-  --second: var(--blue);
-  --second-soft: var(--blue-soft);
 }
 
 *,
@@ -76,24 +63,16 @@ p {
   font-weight: 400;
 }
 
-button {
-  font: inherit;
-  color: inherit;
-}
-
 /* Vertical trim, so spacing between text is set by the gaps alone. */
 h1,
 h2,
 p,
 .wordmark > span:last-child,
-.dark-button,
-.text-button,
-.inspector-row > span,
+.quiet-link,
 .tile-title,
 .tile-summary,
 .tile-number,
 .piece-number,
-.back,
 .next-label,
 .next-title {
   text-box: trim-both cap alphabetic;
@@ -105,28 +84,19 @@ a {
 }
 
 a:focus-visible,
-button:focus-visible,
-input:focus-visible {
-  outline: 2px solid var(--accent);
+button:focus-visible {
+  outline: 2px solid var(--pink);
   outline-offset: 3px;
+  border-radius: 6px;
 }
 
-/* Background grid */
-
-.dot-field {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  pointer-events: none;
+::selection {
+  background: var(--pink-soft);
 }
 
 /* Shell */
 
 .shell {
-  position: relative;
-  z-index: 1;
   max-width: 1360px;
   min-height: 100vh;
   margin: 0 auto;
@@ -143,51 +113,38 @@ main {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 28px 0;
+  padding: 32px 0;
 }
 
 .wordmark {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 14px 10px 10px;
-  border-radius: 12px;
-  background: var(--card);
-  box-shadow: var(--shadow-card);
   font-weight: 700;
 }
 
 .mark {
   display: grid;
-  grid-template-columns: repeat(2, 9px);
-  gap: 3px;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--pink-soft);
 }
 
 .mark span {
-  width: 9px;
-  height: 9px;
-  border-radius: 3px;
-  background: var(--ink);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--pink);
 }
 
-.mark .mark-accent {
-  background: var(--accent);
+.quiet-link {
+  color: var(--ink-soft);
 }
 
-.mark .mark-second {
-  background: var(--second);
-}
-
-.dark-button {
-  padding: 13px 16px;
-  border-radius: 12px;
-  background: var(--ink);
-  color: var(--card);
-  font-weight: 700;
-}
-
-.dark-button:hover {
-  background: var(--accent);
+.quiet-link:hover {
+  color: var(--ink);
 }
 
 .site-footer {
@@ -201,216 +158,70 @@ main {
   color: var(--ink-soft);
 }
 
+/* The lens canvas lays the content out inside it. Its height is set from the
+   content in code, and the content keeps the page colour so the glass always
+   has something solid to bend. */
+
+.lens-canvas {
+  display: block;
+  width: 100%;
+}
+
+.lens-content {
+  background: var(--paper);
+}
+
 /* Hero */
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 360px;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: end;
   gap: 64px;
-  padding: 112px 0 128px;
-}
-
-.hero-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-}
-
-.status {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--ink-soft);
-}
-
-.status-mark {
-  width: 9px;
-  height: 9px;
-  border-radius: 3px;
-  background: var(--second);
+  padding: 120px 0 112px;
 }
 
 .hero h1 {
   font-size: var(--display);
-  font-weight: 700;
-  line-height: 1.02;
+  line-height: 1.04;
   letter-spacing: -0.035em;
 }
 
 .hl {
-  position: relative;
-  display: inline-block;
-  white-space: nowrap;
-  color: var(--accent);
+  padding: 0 0.08em;
+  border-radius: 10px;
+  background: var(--pink-soft);
+}
+
+.hero-side {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-bottom: 6px;
 }
 
 .lead {
-  max-width: 520px;
   color: var(--ink-soft);
 }
 
-/* Collaborator cursor */
-
-.cursor {
-  position: absolute;
-  left: 100%;
-  top: 72%;
-  margin-left: 6px;
-  display: flex;
-  align-items: flex-start;
-  gap: 2px;
-  color: var(--second);
-  font-size: var(--small);
-  letter-spacing: 0;
-  line-height: 1;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-  white-space: nowrap;
-}
-
-.cursor.is-dragging {
-  cursor: grabbing;
-}
-
-.cursor svg {
-  filter: drop-shadow(0 2px 3px rgba(21, 21, 21, 0.18));
-}
-
-.cursor-name {
-  margin-top: 16px;
-  padding: 6px 8px;
-  border-radius: 6px;
-  background: var(--second);
-  color: var(--card);
-  font-weight: 700;
-  box-shadow: 0 6px 16px rgba(21, 21, 21, 0.12);
-}
-
-/* Grid panel */
-
-.inspector {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  padding: 24px;
-  border-radius: 20px;
-  background: var(--card);
-  box-shadow: 0 1px 2px rgba(21, 21, 21, 0.06),
-    0 24px 64px -16px var(--accent-glow);
-}
-
-.inspector-head {
-  display: flex;
+.lens-hint {
+  display: none;
   align-items: center;
-  justify-content: space-between;
-}
-
-.inspector-head h2 {
-  font-size: var(--body);
-  font-weight: 700;
-}
-
-.text-button {
-  padding: 0;
-  border: 0;
-  background: none;
-  font-size: var(--small);
-  color: var(--ink-soft);
-  cursor: pointer;
-}
-
-.text-button:hover {
-  color: var(--ink);
-}
-
-.inspector-row {
-  display: grid;
-  grid-template-columns: 72px minmax(0, 1fr);
-  align-items: center;
-  gap: 16px;
-}
-
-.inspector-row > span {
-  font-size: var(--small);
-  color: var(--ink-soft);
-}
-
-.inspector input[type='range'] {
-  --fill: 50%;
-  appearance: none;
-  width: 100%;
-  height: 28px;
-  margin: 0;
-  background: transparent;
-  cursor: pointer;
-}
-
-.inspector input[type='range']::-webkit-slider-runnable-track {
-  height: 8px;
-  border-radius: 4px;
-  background: linear-gradient(
-    to right,
-    var(--accent) var(--fill),
-    var(--tile) var(--fill)
-  );
-}
-
-.inspector input[type='range']::-moz-range-track {
-  height: 8px;
-  border-radius: 4px;
-  background: linear-gradient(
-    to right,
-    var(--accent) var(--fill),
-    var(--tile) var(--fill)
-  );
-}
-
-.inspector input[type='range']::-webkit-slider-thumb {
-  appearance: none;
-  width: 20px;
-  height: 20px;
-  margin-top: -6px;
-  border: 0;
-  border-radius: 50%;
-  background: var(--card);
-  box-shadow: 0 1px 2px rgba(21, 21, 21, 0.2), 0 4px 10px rgba(21, 21, 21, 0.12);
-}
-
-.inspector input[type='range']::-moz-range-thumb {
-  width: 20px;
-  height: 20px;
-  border: 0;
-  border-radius: 50%;
-  background: var(--card);
-  box-shadow: 0 1px 2px rgba(21, 21, 21, 0.2), 0 4px 10px rgba(21, 21, 21, 0.12);
-}
-
-.swatches {
-  display: flex;
   gap: 10px;
+  font-size: var(--small);
 }
 
-.swatch {
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 0;
-  border-radius: 10px;
-  cursor: pointer;
+:root[data-lens='on'] .lens-hint {
+  display: flex;
 }
 
-.swatch-blue {
-  background: var(--blue);
-}
-
-.swatch-orange {
-  background: var(--orange);
-}
-
-.swatch[aria-checked='true'] {
-  box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--ink);
+.loupe {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--pink-soft);
+  box-shadow: inset 0 0 0 2px var(--pink);
 }
 
 /* Gallery */
@@ -440,7 +251,7 @@ main {
 .gallery {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 40px 24px;
+  gap: 44px 24px;
 }
 
 .tile {
@@ -459,7 +270,6 @@ main {
   justify-content: center;
   padding: 32px;
   overflow: hidden;
-  transition: background-color 160ms ease;
 }
 
 .tile:hover .tile-stage {
@@ -485,7 +295,7 @@ main {
 }
 
 a.tile-caption:hover .tile-title {
-  color: var(--accent);
+  color: var(--pink);
 }
 
 .tile-summary,
@@ -502,8 +312,8 @@ a.tile-caption:hover .tile-title {
   font-weight: 400;
 }
 
-/* Sketches: plain blocks in the lab colours. On hover the soft colour turns
-   full, like the slot waking up. */
+/* Sketches: plain blocks, with pink where something is picked. On hover the
+   soft pink turns deep, like the slot waking up. */
 
 .sketch {
   position: relative;
@@ -519,25 +329,19 @@ a.tile-caption:hover .tile-title {
 
 .sketch .is-picked {
   background: var(--accent-soft);
-  transition: background-color 160ms ease;
 }
 
 .sketch .is-second {
   background: var(--second-soft);
-  transition: background-color 160ms ease;
 }
 
 .tile:hover .sketch .is-picked {
   background: var(--accent);
 }
 
-.tile:hover .sketch .is-second {
-  background: var(--second);
-}
-
 .sketch-pointer {
   position: absolute;
-  filter: drop-shadow(0 2px 3px rgba(21, 21, 21, 0.18));
+  filter: drop-shadow(0 2px 3px rgba(28, 27, 26, 0.18));
 }
 
 .sketch-pointer.on-second {
@@ -578,6 +382,10 @@ a.tile-caption:hover .tile-title {
   background: var(--accent-soft);
 }
 
+.tile:hover .sketch-menu .menu-row.is-picked {
+  background: var(--accent);
+}
+
 .sketch-menu .short {
   width: 62%;
 }
@@ -606,14 +414,13 @@ a.tile-caption:hover .tile-title {
   top: 62%;
   width: 34%;
   height: 42px;
-  background: var(--second-soft);
-  box-shadow: 0 16px 32px rgba(21, 21, 21, 0.14);
+  background: var(--accent-soft);
+  box-shadow: 0 16px 32px rgba(28, 27, 26, 0.14);
   transform: rotate(-6deg);
-  transition: background-color 160ms ease;
 }
 
 .tile:hover .sketch-board .dragged {
-  background: var(--second);
+  background: var(--accent);
 }
 
 .sketch-board .dragged .sketch-pointer {
@@ -680,7 +487,6 @@ a.tile-caption:hover .tile-title {
 .sketch-form .is-focus {
   background: var(--card);
   box-shadow: 0 0 0 2px var(--accent-soft);
-  transition: box-shadow 160ms ease;
 }
 
 .tile:hover .sketch-form .is-focus {
@@ -716,7 +522,6 @@ a.tile-caption:hover .tile-title {
   height: 100%;
   border-radius: 4px;
   background: var(--accent-soft);
-  transition: background-color 160ms ease;
 }
 
 .tile:hover .sketch-slider .fill {
@@ -731,7 +536,7 @@ a.tile-caption:hover .tile-title {
   height: 20px;
   border-radius: 50%;
   background: var(--card);
-  box-shadow: 0 1px 2px rgba(21, 21, 21, 0.2), 0 4px 10px rgba(21, 21, 21, 0.12);
+  box-shadow: 0 1px 2px rgba(28, 27, 26, 0.2), 0 4px 10px rgba(28, 27, 26, 0.12);
   transform: translate(-50%, -50%);
 }
 
@@ -755,11 +560,6 @@ a.tile-caption:hover .tile-title {
 
 .back {
   align-self: flex-start;
-  color: var(--ink-soft);
-}
-
-.back:hover {
-  color: var(--ink);
 }
 
 .piece-layout {
@@ -785,10 +585,7 @@ a.tile-caption:hover .tile-title {
   display: flex;
   flex-direction: column;
   gap: 40px;
-  padding: 28px;
-  border-radius: 20px;
-  background: var(--card);
-  box-shadow: var(--shadow-card);
+  padding-top: 8px;
 }
 
 .piece-head {
@@ -798,7 +595,7 @@ a.tile-caption:hover .tile-title {
 }
 
 .piece-number {
-  color: var(--accent);
+  color: var(--pink);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -843,24 +640,24 @@ a.tile-caption:hover .tile-title {
 }
 
 .next-piece:hover .next-title {
-  color: var(--accent);
+  color: var(--pink);
 }
 
 /* Tablet */
 
 @media (max-width: 1080px) {
   :root {
-    --display: 56px;
+    --display: 52px;
   }
 
   .hero {
     grid-template-columns: minmax(0, 1fr);
-    gap: 48px;
-    padding: 80px 0 96px;
+    gap: 32px;
+    padding: 88px 0;
   }
 
-  .inspector {
-    max-width: 400px;
+  .hero-side {
+    max-width: 440px;
   }
 
   .gallery {
@@ -882,7 +679,7 @@ a.tile-caption:hover .tile-title {
 
 @media (max-width: 640px) {
   :root {
-    --display: 36px;
+    --display: 38px;
   }
 
   .shell {
@@ -890,31 +687,16 @@ a.tile-caption:hover .tile-title {
   }
 
   .site-header {
-    padding: 20px 0;
+    padding: 24px 0;
   }
 
   .hero {
-    gap: 40px;
-    padding: 48px 0 72px;
-  }
-
-  .hero-copy {
     gap: 24px;
+    padding: 56px 0 64px;
   }
 
   .hl {
-    display: block;
-    width: fit-content;
-  }
-
-  .cursor {
-    top: 28%;
-    margin-left: 4px;
-  }
-
-  .inspector {
-    max-width: none;
-    padding: 20px;
+    border-radius: 8px;
   }
 
   .gallery {
@@ -927,26 +709,16 @@ a.tile-caption:hover .tile-title {
   }
 
   .tile-stage {
-    border-radius: 22px;
+    border-radius: 20px;
   }
 
   .piece-stage {
     min-height: 420px;
     padding: 24px;
-    border-radius: 22px;
-  }
-
-  .piece-info {
-    padding: 22px;
+    border-radius: 20px;
   }
 
   .site-footer {
     padding: 72px 0 32px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
   }
 }

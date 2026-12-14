@@ -1,53 +1,39 @@
 import { pieces } from './pieces'
-import type { GridSettings } from './grid'
 import Placeholder from './Placeholder'
-import Inspector from './Inspector'
-import Cursor from './Cursor'
+import Lens from './lens/Lens'
 
 // How many tiles the gallery shows while the collection is still growing.
 const PLANNED = 6
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
-type Props = {
-  grid: GridSettings
-  onGridChange: (next: GridSettings) => void
-}
-
-export default function Home({ grid, onGridChange }: Props) {
+export default function Home() {
   const openSlots = Math.max(PLANNED - pieces.length, 0)
 
   return (
-    <>
+    <Lens>
       <section className="hero">
-        <div className="hero-copy">
-          <p className="status">
-            <span className="status-mark" aria-hidden="true" />
-            Lab open, first pieces in progress
-          </p>
-          <h1>
-            Small interfaces,
-            <br />
-            made to be{' '}
-            <span className="hl">
-              played with.
-              <Cursor name="Maru" />
-            </span>
-          </h1>
+        <h1>
+          Small interfaces,
+          <br />
+          looked at <span className="hl">closely</span>.
+        </h1>
+        <div className="hero-side">
           <p className="lead">
-            Interactive UI pieces designed by Marya Baloch, each with a note on
-            the thinking behind it. The page itself is the first one, so move
-            around and tune the grid.
+            A collection of interactive UI pieces designed by Marya Baloch, each
+            with a note on the details that make it work.
+          </p>
+          <p className="lens-hint">
+            <span className="loupe" aria-hidden="true" />
+            Hover anything to look closer
           </p>
         </div>
-
-        <Inspector settings={grid} onChange={onGridChange} />
       </section>
 
       <section className="gallery-section" aria-labelledby="pieces-title">
         <div className="gallery-head">
           <h2 id="pieces-title">Pieces</h2>
-          <p>{pieces.length > 0 ? `${pieces.length} live` : 'First six on the way'}</p>
+          <p>{pieces.length > 0 ? `${pieces.length} so far` : 'First six on the way'}</p>
         </div>
 
         <div className="gallery">
@@ -84,6 +70,6 @@ export default function Home({ grid, onGridChange }: Props) {
           ))}
         </div>
       </section>
-    </>
+    </Lens>
   )
 }
