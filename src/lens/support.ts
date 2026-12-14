@@ -26,8 +26,12 @@ export function supportsHtmlInCanvas(): boolean {
   return 'texElementSubImage2D' in proto || 'texElementImage2D' in proto
 }
 
+// The lens is switched off for now: in Chrome it drew a black canvas instead
+// of the page. Everyone gets the plain page until it is fixed.
+export const LENS_ENABLED = false
+
 export function lensWanted(): boolean {
-  if (typeof window === 'undefined') return false
+  if (!LENS_ENABLED || typeof window === 'undefined') return false
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   return finePointer && !calm && supportsHtmlInCanvas()
